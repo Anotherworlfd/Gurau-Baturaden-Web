@@ -2,9 +2,39 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    //
+    public function index(Request $request): View
+    {
+        $user = $request->user();
+
+        return view('customer.profile', [
+            'user' => $user,
+            'ordersCount' => $user->orders()->count(),
+        ]);
+    }
+
+    public function update(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'phone' => ['nullable', 'string', 'max:25'],
+        ], [
+            'name.required' => 'Nama lengkap wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.unique' => 'Email sudah digunakan akun lain.',
+        ]);
+
+        $user->update($validated);
+
+        return redirect()->route('profile.index')->with('success', 'Profil berhasil diperbarui.');
+    }
 }
