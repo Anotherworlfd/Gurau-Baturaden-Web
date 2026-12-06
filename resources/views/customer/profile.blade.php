@@ -70,6 +70,22 @@
                     <span>Keluar</span>
                 </button>
             </form>
+
+            @if (! $user->isAdmin())
+                <form action="{{ route('profile.destroy') }}" method="POST"
+                      onsubmit="return confirm('Yakin ingin menghapus akun ini secara permanen?')"
+                      class="bg-white border border-[#fecaca] rounded-[16px] p-4 space-y-2.5">
+                    @csrf
+                    @method('DELETE')
+                    <p class="text-[12px] font-semibold text-[#b91c1c]">Hapus Akun Permanen</p>
+                    <input type="password" name="password" required placeholder="Konfirmasi password Anda"
+                           class="w-full h-[38px] px-3 rounded-[10px] border border-[#fecaca] text-[12px] focus:outline-none">
+                    <button type="submit"
+                            class="w-full h-[38px] rounded-[10px] bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[12px] font-semibold cursor-pointer">
+                        Hapus Akun Saya
+                    </button>
+                </form>
+            @endif
         </div>
 
         <div class="lg:col-span-7 space-y-5">
