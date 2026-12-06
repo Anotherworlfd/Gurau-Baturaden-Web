@@ -13,6 +13,10 @@ if (file_exists(__DIR__.'/katalog.php')) {
     Route::get('/sewa-tempat', $belumTersedia)->name('sewa-tempat');
     Route::get('/semua-paket', $belumTersedia)->name('semua-paket');
     Route::get('/produk/{product}', $belumTersedia)->name('products.show');
+    Route::get('/ulasan', $belumTersedia)->name('reviews.index');
+    Route::post('/ulasan', $belumTersedia)->name('reviews.store');
+    Route::patch('/ulasan/{review}', $belumTersedia)->name('reviews.update');
+    Route::delete('/ulasan/{review}', $belumTersedia)->name('reviews.destroy');
 }
 
 if (file_exists(__DIR__.'/auth.php')) {
@@ -28,6 +32,7 @@ if (file_exists(__DIR__.'/auth.php')) {
     Route::post('/keluar', $belumTersedia)->name('logout');
     Route::get('/profil', $belumTersedia)->name('profile.index');
     Route::patch('/profil', $belumTersedia)->name('profile.update');
+    Route::delete('/profil', $belumTersedia)->name('profile.destroy');
 }
 
 if (file_exists(__DIR__.'/transaksi.php')) {
@@ -63,4 +68,5 @@ if (file_exists(__DIR__.'/admin.php')) {
     Route::get('/admin/produk', $belumTersedia)->name('admin.products');
     Route::post('/admin/produk', $belumTersedia)->name('admin.products.store');
     Route::patch('/admin/produk/{product}', $belumTersedia)->name('admin.products.update');
+    Route::delete('/admin/produk/{product}', $belumTersedia)->name('admin.products.destroy');
 }
