@@ -7,10 +7,11 @@
     <title>@yield('title', 'Masuk — Gurau Baturraden')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/gurau.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth-profile.css') }}">
 </head>
-<body class="bg-[#f4f4f4] text-[#161616] min-h-screen">
+<body class="auth-body">
     @yield('content')
 </body>
 </html>

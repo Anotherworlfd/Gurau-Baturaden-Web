@@ -13,10 +13,10 @@ if (file_exists(__DIR__.'/katalog.php')) {
     Route::get('/sewa-tempat', $belumTersedia)->name('sewa-tempat');
     Route::get('/semua-paket', $belumTersedia)->name('semua-paket');
     Route::get('/produk/{product}', $belumTersedia)->name('products.show');
-    Route::get('/ulasan', $belumTersedia)->name('reviews.index');
-    Route::post('/ulasan', $belumTersedia)->name('reviews.store');
-    Route::patch('/ulasan/{review}', $belumTersedia)->name('reviews.update');
-    Route::delete('/ulasan/{review}', $belumTersedia)->name('reviews.destroy');
+    Route::get('/faq', $belumTersedia)->name('faq.index');
+    Route::post('/faq', $belumTersedia)->name('faq.store');
+    Route::patch('/faq/{faq}', $belumTersedia)->name('faq.update');
+    Route::delete('/faq/{faq}', $belumTersedia)->name('faq.destroy');
 }
 
 if (file_exists(__DIR__.'/auth.php')) {
@@ -64,9 +64,9 @@ if (file_exists(__DIR__.'/admin.php')) {
     Route::post('/admin/pembayaran/{order}/setujui', $belumTersedia)->name('admin.payments.approve');
     Route::post('/admin/pembayaran/{order}/tolak', $belumTersedia)->name('admin.payments.reject');
     Route::post('/admin/pembayaran/{order}/batalkan', $belumTersedia)->name('admin.payments.cancel');
-    Route::get('/admin/pembayaran/export-csv', $belumTersedia)->name('admin.payments.export');
     Route::get('/admin/produk', $belumTersedia)->name('admin.products');
     Route::post('/admin/produk', $belumTersedia)->name('admin.products.store');
     Route::patch('/admin/produk/{product}', $belumTersedia)->name('admin.products.update');
+    Route::patch('/admin/produk/{product}/ketersediaan', $belumTersedia)->name('admin.products.toggle-availability');
     Route::delete('/admin/produk/{product}', $belumTersedia)->name('admin.products.destroy');
 }
