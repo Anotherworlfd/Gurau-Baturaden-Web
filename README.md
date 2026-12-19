@@ -2,7 +2,7 @@
 
 <img src="public/images/gurau/logo-gurau.png" alt="Tampilan Beranda" width="700">
 
-Aplikasi web reservasi tiket masuk, paket wisata (*Outbound*, *Camping*, *Event/Makrab*), dan sewa tempat (*Gazebo*) untuk destinasi wisata alam **Gurau Baturraden**, dibangun menggunakan **Laravel 13** dan **CSS murni** (tanpa NPM/Vite) dengan dukungan **REST API (GET)** serta siap deploy ke **Vercel (FrankenPHP) + Railway (MySQL)**.
+Aplikasi web reservasi tiket masuk, paket wisata (*Outbound*, *Camping*, *Event/Makrab*), dan sewa tempat (*Gazebo*) untuk destinasi wisata alam **Gurau Baturraden**, dibangun menggunakan **Laravel 13** dan **CSS murni**
 
 ---
 
